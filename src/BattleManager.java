@@ -31,9 +31,62 @@ public class BattleManager {
     private BattleCharacter enemy;
 
     public BattleManager() {
-        
-
-    
-        this.enemy = new BattleCharacter("Enemy", 100, 10, 5);
+        generateEnemy();
     }
+
+
+    public void generateEnemy() {
+        Random rand = new Random();
+        int enemyType = rand.nextInt(2);
+        int enemyHealth = rand.nextInt(51) + 50; // Random health between 50 and 100
+        int enemyAttackPower = rand.nextInt(11) + 5; // Random attack power between 5 and 15
+        int enemyDefense = rand.nextInt(6) + 5; // Random defense between 5 and 10
+        int enemyMagicPower = rand.nextInt(6) + 5; // Random magic power between 5 and 10
+        if (enemyType == 0) {
+            this.enemy = new Warrior("Enemy Warrior", enemyHealth, enemyAttackPower, enemyDefense);
+        } else {
+            this.enemy = new Mage("Enemy Mage", enemyHealth, enemyAttackPower, enemyMagicPower);
+        }
+    }
+
+
+    public void Battle() {
+        System.out.println("A wild " + enemy.returnType() + " appears!");
+        while (character.getHealth() > 0 && enemy.getHealth() > 0) {
+            character.attack(enemy);
+            if (enemy.getHealth() <= 0) {
+                System.out.println(enemy.getName() + " has been defeated!");
+                break;
+            }
+            enemy.attack(character);
+            if (character.getHealth() <= 0) {
+                System.out.println(character.getName() + " has been defeated!");
+                break;
+            }
+        }
+    }
+
+
+
+
+
+
+
+
+
+
+    public BattleCharacter getCharacter() {
+        return character;
+    }
+    public void setCharacter(BattleCharacter character) {
+        this.character = character;
+    }
+    public BattleCharacter getEnemy() {
+        return enemy;
+    }
+    public void setEnemy(BattleCharacter enemy) {
+        this.enemy = enemy;
+    }
+
+
 }

@@ -23,7 +23,7 @@
  */
 
 
-public abstract class BattleCharacter {
+public abstract class BattleCharacter implements Attackable {
     
     private String name;
     private int health;
