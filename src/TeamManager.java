@@ -26,16 +26,18 @@ import java.util.ArrayList;
 import java.util.Scanner;
 import java.io.PrintWriter;
 import java.io.FileNotFoundException;
+import java.io.File;
+import java.util.InputMismatchException;
 
 
 
 public class TeamManager {
-    String type;
-    String name;
-    int health;
-    int attack;
-    int mana;
-    int defense;
+    private String type;
+    private String name;
+    private int health;
+    private int attack;
+    private int mana;
+    private int defense;
 
     final int MAX_TEAM = 10;
     ArrayList<BattleCharacter> team = new ArrayList<BattleCharacter>();
@@ -75,21 +77,21 @@ public class TeamManager {
                 attack = scanner.nextInt();
             }
             if (type.equals("warrior")) {
-                System.out.println("Please enter defense amount (1-50): ");
+                System.out.println("Please enter defense amount (1-20): ");
                 defense = scanner.nextInt();
-                while (defense < 0 || defense > 50) {
-                    System.out.println("Please enter a number between 1-50: ");
+                while (defense < 0 || defense > 20) {
+                    System.out.println("Please enter a number between 1-20: ");
                     defense = scanner.nextInt();
                 }
-                team.add(new Warrior(type, name, health, attack, defense));
+                team.add(new Warrior(name, health, attack, defense));
             } else {
-                System.out.println("Please enter mana amount(1-50): ");
+                System.out.println("Please enter mana amount(1-20): ");
                 mana = scanner.nextInt();
-                while (mana < 0 || mana > 50) {
-                    System.out.println("Please enter a number  between 1-50: ");
+                while (mana < 0 || mana > 20) {
+                    System.out.println("Please enter a number  between 1-20: ");
                     mana = scanner.nextInt();
                 }
-                team.add(new Mage(type, name, health, attack, mana));
+                team.add(new Mage(name, health, attack, mana));
             }
 
         }
@@ -122,27 +124,46 @@ public class TeamManager {
         try {
             Scanner fileInput = new Scanner(new File("Characters.txt"));
             while (fileInput.hasNext()) {
-                String type = fileInput.next();
-                fileInput.next();
-                int health = fileInput.nextInt();
-                fileInput.next();
-                int attack = fileInput.nextInt();
-                fileInput.next();
+                String line = fileInput.nextLine().trim();
+                String[] parts = line.split("\\|");
+                String type = parts[0];
+                String name = parts[1];
+                int health = Integer.parseInt(parts[2]);
+                int attack = Integer.parseInt(parts[3]);
+                int specialAttribute = Integer.parseInt(parts[4]);
+
+
+
                 if (type.equalsIgnoreCase("warrior")) {
-                    int defense = fileInput.nextInt();
-                    fileInput.next();
-                    team.add(new Warrior());
+                    team.add(new Warrior(name, health, attack, specialAttribute));
                 } else if (type.equalsIgnoreCase("mage")) {
-                    int mana = fileInput.nextInt();
-                    fileInput.next();
-                    team.add(new Mage());
+                    team.add(new Mage(name, health, attack, specialAttribute));
                 }
             }
             fileInput.close();
-        } catch (FileNotFoundException error) {
+            System.out.println("Team loaded successfully.");
+        } 
+        catch (FileNotFoundException error) {
             System.out.println("No Team found");
 
         }
+        catch (InputMismatchException error) {
+            System.out.println("Wrong inputs");
+        }
+        catch (ArrayIndexOutOfBoundsException error) {
+            System.out.println("ERROR: Data out of bounds");
+        }
+        catch (NumberFormatException error) {
+            System.out.println("Invalid number format in the file.");
+        }
+    }
+
+    public ArrayList<BattleCharacter> getTeam() {
+        return team;
+    }
+
+    public void setTeam(ArrayList<BattleCharacter> team) {
+        this.team = team;
     }
 }
 

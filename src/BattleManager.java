@@ -50,7 +50,7 @@ public class BattleManager {
     }
 
 
-    public void Battle() {
+    public void battle() {
         System.out.println("A wild " + enemy.returnType() + " appears!");
         while (character.getHealth() > 0 && enemy.getHealth() > 0) {
             character.attack(enemy);
@@ -64,6 +64,7 @@ public class BattleManager {
                 break;
             }
         }
+        generateEnemy(); // Generate a new enemy for the next battle
     }
 
 

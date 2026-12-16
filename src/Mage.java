@@ -60,19 +60,10 @@ public class Mage extends BattleCharacter implements Attackable {
         this.MagicPower = MagicPower;
     }
 
-    //Change this later******
     @Override
     public String toString() {
-        return "Mage{" +
-                "name='" + getName() + '\'' +
-                ", health=" + getHealth() +
-                ", attackPower=" + getAttackPower() +
-                ", MagicPower=" + getMagicPower() +
-                '}';
+        return this.returnType() + "|" + this.getName() + "|" + this.getHealth() + "|" + this.getAttackPower() + "|" + this.getMagicPower();
     }
 }
 
-}
-public String toString(){
-    retun (getType() + "|" + getHealth())
-}
+

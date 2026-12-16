@@ -61,11 +61,6 @@ public class Warrior extends BattleCharacter implements Attackable {
     //Change this later******
     @Override
     public String toString() {
-        return "Warrior{" +
-                "name='" + getName() + '\'' +
-                ", health=" + getHealth() +
-                ", attackPower=" + getAttackPower() +
-                ", defense=" + getDefense() +
-                '}';
+        return this.returnType() + "|" + this.getName() + "|" + this.getHealth() + "|" + this.getAttackPower() + "|" + this.getDefense();
     }
 }

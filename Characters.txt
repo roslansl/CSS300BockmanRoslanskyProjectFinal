@@ -1,0 +1,10 @@
+Mage|John|50|10|5
+Mage|Elara|65|12|18
+Mage|Morgana|58|14|20
+Mage|Zephyr|72|9|15
+Mage|Selene|61|11|22
+Warrior|Aragorn|90|16|12
+Warrior|Brutus|95|14|18
+Warrior|Valeria|82|18|10
+Warrior|Thane|88|15|20
+Warrior|Kiera|84|17|14
