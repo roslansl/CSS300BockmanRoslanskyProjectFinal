@@ -17,9 +17,19 @@
  * Method Name: methodName
  * Description: Add a complete description of the function.
  *
- * @param describe the parameters for the method.
+ * @param the parameters for the method.
  * @return describe what is returned from the method
  * (delete this if it is a void method)
  */
-public class Warrior extends BattleCharacter{
+public class Warrior extends BattleCharacter implements Attackable {
+    private int defense;
+
+    public Warrior(String type, String name, int health, int attack,  int defense){
+        super(health, attack, name);
+        this.defense = defense;
+    }
+     public int getDefense(){
+        return defense;
+     }
+     public String toString()
 }

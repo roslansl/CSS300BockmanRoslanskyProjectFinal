@@ -24,4 +24,23 @@
 
 
 public abstract class BattleCharacter {
+    private int health;
+    private int attack;
+    public String name;
+
+    public BattleCharacter(int health, int power, String name){
+        this.health = health;
+        this.attack = attack;
+        this.name = name;
+    }
+
+    public int getHealth(){
+        return health;
+    }
+    public int getPower(){
+        return attack;
+    }
+    public String getName(){
+        return name;
+    }
 }
