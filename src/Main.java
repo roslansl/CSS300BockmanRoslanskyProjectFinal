@@ -37,18 +37,18 @@ public class Main{
     public static BattleManager battleManager = new BattleManager();
     public static void main(String[] args){
         int choice = 0;
-        while(choice != 6){
+        while(choice != 7){
             displayMenu();
             System.out.print("Please enter your choice: ");
             try{
                 choice = scanner.nextInt();
-                while(choice < 1 || choice > 6){
+                while(choice < 1 || choice > 7){
                     System.out.print("Please enter a valid choice: ");
                     choice = scanner.nextInt();
                 }
             }
             catch(InputMismatchException e){
-                System.out.println("Invalid input. Please enter a number between 1 and 6.");
+                System.out.println("Invalid input. Please enter a number between 1 and 7.");
                 scanner.nextLine(); // Clear the invalid input
                 choice = 0; // Reset choice to continue the loop
             }
@@ -69,6 +69,9 @@ public class Main{
             else if(choice ==5){
                 teamManager.loadTeam();
             }
+            else if(choice ==6){
+                System.out.println("Thank you for playing!");
+            }
             
 
             System.out.println();
@@ -86,7 +89,8 @@ public class Main{
                 "3. Battle opponent\n" +
                 "4. Save team\n" +
                 "5. Load team\n" +
-                "6. Quit\n");
+                "6. Remove character\n" +
+                "7. Quit\n");
     }
 
     public static void viewTeam(){
@@ -137,6 +141,35 @@ public class Main{
         catch(InputMismatchException e){
             System.out.println("Invalid input. Please enter a number.");
             scanner.nextLine(); // Clear the invalid input
+        }
+    }
+
+    public static void removeCharacter(){
+        ArrayList<BattleCharacter> team = teamManager.getTeam();
+        if(team.size() == 0){
+            System.out.print("No characters to remove");
+    
+        }
+        else{
+            for (int i = 0; i < team.size(); i++) {
+                System.out.println(team.get(i).getName() + " " + i);
+            }
+            try{
+                System.out.print("Choose a character to remove: ");
+                int userChoice = scanner.nextInt();
+                while(userChoice < 0 || userChoice >= team.size()){
+                    System.out.print("Please enter a valid choice: ");
+                    userChoice = scanner.nextInt();
+                }
+                BattleCharacter character = team.get(userChoice);
+                team.remove(character);
+                teamManager.setTeam(team);
+                System.out.println(character.getName() + " has been removed from the team.");
+            }
+            catch(InputMismatchException e){
+                System.out.println("Invalid input. Please enter a number.");
+                scanner.nextLine(); // Clear the invalid input
+            }
         }
     }
 
