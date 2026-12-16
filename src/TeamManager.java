@@ -58,11 +58,8 @@ public class TeamManager {
      * adds the new mage or warrior to the team.
      *
      * @param scanner reads the character details entered by the user
-     * @throws InputMismatchException if a numeric character 
-     * statistic is not entered
      */
-    public void addTeamMember(Scanner scanner)
-        throws InputMismatchException {
+    public void addTeamMember(Scanner scanner) {
 
         // Check if the team is already full
         if (team.size() >= MAX_TEAM) {
@@ -85,35 +82,68 @@ public class TeamManager {
 
             System.out.println(
                 "Please enter the character health amount (1-100): ");
-            health = scanner.nextInt();
-            while (health <= 0 || health > 100) {
-                System.out.println("Please enter a number between 1-100: ");
-                health = scanner.nextInt();
+            health = 0;
+            while (health < 1 || health > 100) {
+                try {
+                    health = scanner.nextInt();
+                    if (health < 1 || health > 100) {
+                        System.out.println(
+                            "Please enter a number between 1-100: ");
+                    }
+                } catch (InputMismatchException error) {
+                    scanner.next();
+                    System.out.println("Please enter a whole number.");
+                }
             }
+
             System.out.println(
                 "Please enter the amount of attack power (1-100): ");
-            attack = scanner.nextInt();
-            while (attack <= 0 || attack > 100) {
-                System.out.println("Please enter a number between 1-100: ");
-                attack = scanner.nextInt();
+            attack = 0;
+            while (attack < 1 || attack > 100) {
+                try {
+                    attack = scanner.nextInt();
+                    if (attack < 1 || attack > 100) {
+                        System.out.println(
+                            "Please enter a number between 1-100: ");
+                    }
+                } catch (InputMismatchException error) {
+                    scanner.next();
+                    System.out.println("Please enter a whole number.");
+                }
             }
-            if (type.equals("warrior")) {
+
+            if (type.equalsIgnoreCase("warrior")) {
                 System.out.println(
                     "Please enter defense amount (1-20): ");
-                defense = scanner.nextInt();
-                while (defense <= 0 || defense > 20) {
-                    System.out.println("Please enter a number between 1-20: ");
-                    defense = scanner.nextInt();
+                defense = 0;
+                while (defense < 1 || defense > 20) {
+                    try {
+                        defense = scanner.nextInt();
+                        if (defense < 1 || defense > 20) {
+                            System.out.println(
+                                "Please enter a number between 1-20: ");
+                        }
+                    } catch (InputMismatchException error) {
+                        scanner.next();
+                        System.out.println("Please enter a whole number.");
+                    }
                 }
                 team.add(new Warrior(name, health, attack, defense));
             } else {
                 System.out.println(
                     "Please enter mana amount(1-20): ");
-                mana = scanner.nextInt();
-                while (mana <= 0 || mana > 20) {
-                    System.out.println(
-                        "Please enter a number between 1-20: ");
-                    mana = scanner.nextInt();
+                mana = 0;
+                while (mana < 1 || mana > 20) {
+                    try {
+                        mana = scanner.nextInt();
+                        if (mana < 1 || mana > 20) {
+                            System.out.println(
+                                "Please enter a number between 1-20: ");
+                        }
+                    } catch (InputMismatchException error) {
+                        scanner.next();
+                        System.out.println("Please enter a whole number.");
+                    }
                 }
                 team.add(new Mage(name, health, attack, mana));
             }
@@ -182,9 +212,6 @@ public class TeamManager {
         catch (FileNotFoundException error) {
             System.out.println("No Team found");
 
-        }
-        catch (InputMismatchException error) {
-            System.out.println("Wrong inputs");
         }
         catch (ArrayIndexOutOfBoundsException error) {
             System.out.println("ERROR: Data out of bounds");

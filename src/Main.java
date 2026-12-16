@@ -145,6 +145,26 @@ public class Main{
     public static void battleOpponent(){
        ArrayList<BattleCharacter> team = teamManager.getTeam();
 
+        // Stop if there are no characters available to enter a battle
+        if (team.isEmpty()) {
+            System.out.println("No characters available to battle.");
+            return;
+        }
+
+        boolean hasLivingCharacter = false;
+        for (BattleCharacter member : team) {
+            if (member.getHealth() > 0) {
+                hasLivingCharacter = true;
+                break;
+            }
+        }
+
+        // A battle cannot proceed if every team member has been defeated
+        if (!hasLivingCharacter) {
+            System.out.println("No living characters are available to battle.");
+            return;
+        }
+
         // Display team members with their indexes for the selection prompt
         for (int i = 0; i < team.size(); i++) {
             System.out.println(team.get(i).getName() + " " + i);
@@ -166,7 +186,6 @@ public class Main{
                 System.out.println(
                     "This character is dead. "
                     + "Please choose another character.");
-                System.out.print("Choose a character to battle with: ");
                 System.out.print("Choose a character to battle with: ");
                 userChoice = scanner.nextInt();
                 while(userChoice < 0 || userChoice >= team.size()){
