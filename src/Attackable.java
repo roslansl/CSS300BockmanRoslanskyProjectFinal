@@ -23,5 +23,6 @@
  */
 
 public interface Attackable {
-    void attack();
+
+    void attack(BattleCharacter enemy);
 }

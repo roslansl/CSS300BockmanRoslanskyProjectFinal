@@ -23,15 +23,55 @@
  */
 
 public class Mage extends BattleCharacter implements Attackable {
-    private int mana;
 
-    public Mage(String type, String name, int health, int attack,  int power){
-        super(health,attack, name);
-        this.mana = mana;
+    private int MagicPower;
+
+    public Mage(String name, int health, int attackPower, int MagicPower) {
+        super(name, health, attackPower);
+        this.MagicPower = MagicPower;
     }
-    public int getMana(){
-        return mana;
+
+    @Override
+    public void attack(BattleCharacter enemy) {
+        int damage = getAttackPower();
+        if (enemy.returnType().equals("Warrior")) {
+            Warrior warriorEnemy = (Warrior) enemy;
+            damage -= warriorEnemy.getDefense();
+            if (damage < 0) {
+                damage = 0;
+            }
+        }
+        damage += MagicPower;
+        enemy.setHealth(enemy.getHealth() - damage);
+        System.out.println(getName() + " attacks " + enemy.getName() + " for " + damage + " damage!");
     }
+
+    @Override
+    public String returnType() {
+        return "Mage";
+    }
+
+
+    public int getMagicPower() {
+        return MagicPower;
+    }
+
+    public void setMagicPower(int MagicPower) {
+        this.MagicPower = MagicPower;
+    }
+
+    //Change this later******
+    @Override
+    public String toString() {
+        return "Mage{" +
+                "name='" + getName() + '\'' +
+                ", health=" + getHealth() +
+                ", attackPower=" + getAttackPower() +
+                ", MagicPower=" + getMagicPower() +
+                '}';
+    }
+}
+
 }
 public String toString(){
     retun (getType() + "|" + getHealth())

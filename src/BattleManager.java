@@ -22,6 +22,18 @@
  * (delete this if it is a void method)
  */
 
+import java.util.Random;
+
 public class BattleManager {
 
+
+    private BattleCharacter character;
+    private BattleCharacter enemy;
+
+    public BattleManager() {
+        
+
+    
+        this.enemy = new BattleCharacter("Enemy", 100, 10, 5);
+    }
 }

@@ -24,23 +24,43 @@
 
 
 public abstract class BattleCharacter {
+    
+    private String name;
     private int health;
-    private int attack;
-    public String name;
+    private int attackPower;
 
-    public BattleCharacter(int health, int power, String name){
+
+    public BattleCharacter(String name, int health, int attackPower) {
+        this.name = name;
         this.health = health;
-        this.attack = attack;
+        this.attackPower = attackPower;
+    }
+
+    public abstract String toString();
+    public abstract String returnType();
+
+    public String getName() {
+        return name;
+    }
+
+    public int getHealth() {
+        return health;
+    }
+
+    public void setHealth(int health) {
+        this.health = health;
+    }
+
+    public int getAttackPower() {
+        return attackPower;
+    }
+
+    public void setAttackPower(int attackPower) {
+        this.attackPower = attackPower;
+    }
+
+    public void setName(String name) {
         this.name = name;
     }
 
-    public int getHealth(){
-        return health;
-    }
-    public int getPower(){
-        return attack;
-    }
-    public String getName(){
-        return name;
-    }
 }
