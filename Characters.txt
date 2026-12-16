@@ -7,4 +7,3 @@ Warrior|Aragorn|90|16|12
 Warrior|Brutus|95|14|18
 Warrior|Valeria|82|18|10
 Warrior|Thane|88|15|20
-Warrior|Kiera|84|17|14
