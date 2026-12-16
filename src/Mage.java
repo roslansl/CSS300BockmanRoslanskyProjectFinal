@@ -17,7 +17,7 @@
  * Method Name: methodName
  * Description: Add a complete description of the function.
  *
- * @param describe the parameters for the method.
+ * @param
  * @return describe what is returned from the method
  * (delete this if it is a void method)
  */
@@ -72,4 +72,7 @@ public class Mage extends BattleCharacter implements Attackable {
     }
 }
 
+}
+public String toString(){
+    retun (getType() + "|" + getHealth())
 }

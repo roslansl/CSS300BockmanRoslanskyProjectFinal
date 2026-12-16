@@ -17,7 +17,7 @@
  * Method Name: methodName
  * Description: Add a complete description of the function.
  *
- * @param describe the parameters for the method.
+ * @param the parameters for the method.
  * @return describe what is returned from the method
  * (delete this if it is a void method)
  */
